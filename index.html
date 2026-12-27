@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0f2c">
+<title>별말씀</title>
+<!-- 카톡은 80·443번 주소만 미리 보기 카드를 만든다. 그래서 이 페이지(깃허브 ansanara/byeol)가 카드를 보여 주고 별말씀 인터넷 서버(8444번)로 넘긴다 -->
+<meta property="og:title" content="별말씀 · 한마디를 스크린에 띄워 보세요">
+<meta property="og:description" content="귀여운 캐릭터를 만들고 별점과 한마디를 남기면 행사장 스크린에 나와요. 이름도 전화번호도 묻지 않아요.">
+<meta property="og:image" content="https://ansanara.github.io/byeol/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+  html { background: #0a0f2c; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: linear-gradient(#0a0f2c, #2a2160 65%, #5c3472); color: #f3f1fb; font: 18px/1.5 system-ui, sans-serif; text-align: center; word-break: keep-all; }
+  b { display: block; color: #ffd54a; font-size: 40px; }
+</style>
+<p><b>별말씀</b><span id="say">들어가는 중이에요…</span></p>
+<script>
+  // 주소 끝의 ?abc123 은 행사마다 바뀌는 입장 코드. 다른 앱이 뒤에 붙이는 것(&fbclid= 등)은 버린다
+  const code = (location.search.match(/^\?([a-z0-9]{6})(?![a-z0-9])/) || [])[1]
+  if (code) location.replace('https://artreel-relay.duckdns.org:8444/' + code)
+  else document.getElementById('say').textContent = '스크린의 QR코드를 찍어 주세요.'
+</script>
